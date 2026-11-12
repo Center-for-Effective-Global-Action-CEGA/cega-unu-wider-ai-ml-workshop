@@ -1,0 +1,24 @@
+---
+title: "M3 — Regression Trees and Random Forests"
+description: "Day 1 · 4:00 – 4:40 PM"
+---
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m3a-trees-random-forests/m3a-trees-random-forests.ipynb)
+
+Regression models: regression trees and random forests.
+
+::: {.callout-note}
+Draft page. Learning objectives, background, and data are still to be added.
+:::
+
+## Learning objectives
+
+- TODO
+
+## Background
+
+TODO
+
+## Data and tools
+
+TODO

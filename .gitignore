@@ -1,0 +1,18 @@
+# Quarto build outputs
+_site/
+.quarto/
+*.quarto_ipynb
+/.quarto/
+**/*.quarto_ipynb
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code local config
+.claude/

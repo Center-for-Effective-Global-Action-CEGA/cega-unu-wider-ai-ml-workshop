@@ -1,0 +1,24 @@
+---
+title: "M2 — Classifier Models: Support Vector Machines"
+description: "Day 1 · 3:20 – 4:00 PM"
+---
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m2b-svm/m2b-svm.ipynb)
+
+Classifier models: support vector machines (SVM).
+
+::: {.callout-note}
+Draft page. Learning objectives, background, and data are still to be added.
+:::
+
+## Learning objectives
+
+- TODO
+
+## Background
+
+TODO
+
+## Data and tools
+
+TODO

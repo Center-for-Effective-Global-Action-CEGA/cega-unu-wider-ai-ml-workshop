@@ -1,0 +1,24 @@
+---
+title: "M4 — GeoAI: Earth Embeddings"
+description: "Day 2 · 3:20 – 4:00 PM"
+---
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m4-geoai-earth-embeddings/m4-geoai-earth-embeddings.ipynb)
+
+GeoAI: earth embeddings.
+
+::: {.callout-note}
+Draft page. Learning objectives, background, and data are still to be added.
+:::
+
+## Learning objectives
+
+- TODO
+
+## Background
+
+TODO
+
+## Data and tools
+
+TODO

@@ -1,0 +1,86 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "AI & Machine Learning for Economics Research"
+  description: "CEGA–UNU-WIDER workshop materials"
+  repo-url: https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop
+  repo-actions: [edit, issue]
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+    right:
+      - icon: github
+        href: https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop
+        aria-label: GitHub
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "Home"
+        href: index.qmd
+      - section: "M1 · Why AI/ML for Policy?"
+        contents:
+          - text: "Why AI/ML for Policy?"
+            href: modules/m1-intro-to-ml/index.qmd
+          - text: "Why AI/ML for Policy? (notebook)"
+            href: modules/m1-intro-to-ml/m1-intro-to-ml.ipynb
+      - section: "M2 · Classifier Models"
+        contents:
+          - text: "Classifier Models: k-Nearest Neighbors"
+            href: modules/m2a-knn/index.qmd
+          - text: "Classifier Models: k-Nearest Neighbors (notebook)"
+            href: modules/m2a-knn/m2a-knn.ipynb
+          - text: "Classifier Models: Support Vector Machines"
+            href: modules/m2b-svm/index.qmd
+          - text: "Classifier Models: Support Vector Machines (notebook)"
+            href: modules/m2b-svm/m2b-svm.ipynb
+      - section: "M3 · Regression and Ensemble Models"
+        contents:
+          - text: "Regression Trees and Random Forests"
+            href: modules/m3a-trees-random-forests/index.qmd
+          - text: "Regression Trees and Random Forests (notebook)"
+            href: modules/m3a-trees-random-forests/m3a-trees-random-forests.ipynb
+          - text: "Penalized Regression: Ridge and LASSO"
+            href: modules/m3b-ridge-lasso/index.qmd
+          - text: "Penalized Regression: Ridge and LASSO (notebook)"
+            href: modules/m3b-ridge-lasso/m3b-ridge-lasso.ipynb
+          - text: "Ensemble Models: XGBoost & LightGBM"
+            href: modules/m3c-xgboost-lightgbm/index.qmd
+          - text: "Ensemble Models: XGBoost & LightGBM (notebook)"
+            href: modules/m3c-xgboost-lightgbm/m3c-xgboost-lightgbm.ipynb
+      - section: "M4 · GeoAI"
+        contents:
+          - text: "GeoAI: Earth Embeddings"
+            href: modules/m4-geoai-earth-embeddings/index.qmd
+          - text: "GeoAI: Earth Embeddings (notebook)"
+            href: modules/m4-geoai-earth-embeddings/m4-geoai-earth-embeddings.ipynb
+      - section: "M5 · Flagship Project"
+        contents:
+          - text: "Flagship Project: Predicting Poverty in Nigeria"
+            href: modules/m5-flagship-poverty-nigeria/index.qmd
+          - text: "Flagship Project: Predicting Poverty in Nigeria (notebook)"
+            href: modules/m5-flagship-poverty-nigeria/m5-flagship-poverty-nigeria.ipynb
+      - section: "M6 · AI/Gen AI Tools"
+        contents:
+          - text: "AI/Gen AI Tools: Developing Local LLM Tools"
+            href: modules/m6a-local-llm-tools/index.qmd
+          - text: "AI/Gen AI Tools: Developing Local LLM Tools (notebook)"
+            href: modules/m6a-local-llm-tools/m6a-local-llm-tools.ipynb
+          - text: "Evaluating LLMs and LLM-Based Interventions"
+            href: modules/m6b-evaluating-llms/index.qmd
+          - text: "Evaluating LLMs and LLM-Based Interventions (notebook)"
+            href: modules/m6b-evaluating-llms/m6b-evaluating-llms.ipynb
+
+execute:
+  freeze: auto
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    code-fold: false
+    code-tools: true
