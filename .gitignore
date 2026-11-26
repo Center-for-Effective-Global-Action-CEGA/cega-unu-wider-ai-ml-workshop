@@ -6,6 +6,7 @@ _site/
 **/*.quarto_ipynb
 
 # Python / Jupyter
+.venv/
 __pycache__/
 .ipynb_checkpoints/
 *.pyc
