@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>M1 — Why AI/ML for Policy? – AI &amp; Machine Learning for Economics Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-629c56ba100745318e9dcb35146191d0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">AI &amp; Machine Learning for Economics Research</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m1-intro-to-ml/index.html">M1 · Why AI/ML for Policy?</a></li><li class="breadcrumb-item"><a href="../../modules/m1-intro-to-ml/m1-intro-to-ml.html">Why AI/ML for Policy? (notebook)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">M1 · Why AI/ML for Policy?</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m1-intro-to-ml/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Why AI/ML for Policy?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m1-intro-to-ml/m1-intro-to-ml.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Why AI/ML for Policy? (notebook)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">M2 · Classifier Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m2a-knn/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classifier Models: k-Nearest Neighbors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m2a-knn/m2a-knn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classifier Models: k-Nearest Neighbors (notebook)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m2b-svm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classifier Models: Support Vector Machines</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m2b-svm/m2b-svm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Classifier Models: Support Vector Machines (notebook)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">M3 · Regression and Ensemble Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m3a-trees-random-forests/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regression Trees and Random Forests</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../modules/m3a-trees-random-forests/m3a-trees-random-forests.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Regression Trees and Random Forests (notebook)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#from-explaining-to-predicting" id="toc-from-explaining-to-predicting" class="nav-link active" data-scroll-target="#from-explaining-to-predicting">From explaining to predicting</a></li>
+  <li><a href="#what-is-machine-learning-really" id="toc-what-is-machine-learning-really" class="nav-link" data-scroll-target="#what-is-machine-learning-really">What is machine learning, really?</a></li>
+  <li><a href="#supervised-vs.-unsupervised-learning" id="toc-supervised-vs.-unsupervised-learning" class="nav-link" data-scroll-target="#supervised-vs.-unsupervised-learning">Supervised vs.&nbsp;unsupervised learning</a>
+  <ul class="collapse">
+  <li><a href="#supervised-learning-you-know-the-right-answer-for-some-data" id="toc-supervised-learning-you-know-the-right-answer-for-some-data" class="nav-link" data-scroll-target="#supervised-learning-you-know-the-right-answer-for-some-data">Supervised learning: you know the right answer (for some data)</a></li>
+  <li><a href="#unsupervised-learning-there-is-no-y" id="toc-unsupervised-learning-there-is-no-y" class="nav-link" data-scroll-target="#unsupervised-learning-there-is-no-y">Unsupervised learning: there is no <span class="math inline">\(Y\)</span></a></li>
+  </ul></li>
+  <li><a href="#a-quick-primer-on-the-tools" id="toc-a-quick-primer-on-the-tools" class="nav-link" data-scroll-target="#a-quick-primer-on-the-tools">A quick primer on the tools</a>
+  <ul class="collapse">
+  <li><a href="#other-flavors-semi-supervised-and-reinforcement-learning" id="toc-other-flavors-semi-supervised-and-reinforcement-learning" class="nav-link" data-scroll-target="#other-flavors-semi-supervised-and-reinforcement-learning">Other flavors: semi-supervised and reinforcement learning</a></li>
+  </ul></li>
+  <li><a href="#fitting-generalizing-and-the-traintest-split" id="toc-fitting-generalizing-and-the-traintest-split" class="nav-link" data-scroll-target="#fitting-generalizing-and-the-traintest-split">Fitting, generalizing, and the train/test split</a>
+  <ul class="collapse">
+  <li><a href="#does-that-same-complexity-curve-look-the-same-out-of-domain" id="toc-does-that-same-complexity-curve-look-the-same-out-of-domain" class="nav-link" data-scroll-target="#does-that-same-complexity-curve-look-the-same-out-of-domain">Does that same complexity curve look the same out-of-domain?</a></li>
+  </ul></li>
+  <li><a href="#hyperparameters" id="toc-hyperparameters" class="nav-link" data-scroll-target="#hyperparameters">Hyperparameters</a></li>
+  <li><a href="#cross-validation-how-much-do-you-trust-a-single-test-set-number" id="toc-cross-validation-how-much-do-you-trust-a-single-test-set-number" class="nav-link" data-scroll-target="#cross-validation-how-much-do-you-trust-a-single-test-set-number">Cross-validation: how much do you trust a single test-set number?</a></li>
+  <li><a href="#beyond-the-test-set-external-validation-for-out-of-domain-deployment" id="toc-beyond-the-test-set-external-validation-for-out-of-domain-deployment" class="nav-link" data-scroll-target="#beyond-the-test-set-external-validation-for-out-of-domain-deployment">Beyond the test set: external validation for out-of-domain deployment</a></li>
+  <li><a href="#where-do-llms-fit-into-all-of-this" id="toc-where-do-llms-fit-into-all-of-this" class="nav-link" data-scroll-target="#where-do-llms-fit-into-all-of-this">Where do LLMs fit into all of this?</a></li>
+  <li><a href="#recap-and-whats-next" id="toc-recap-and-whats-next" class="nav-link" data-scroll-target="#recap-and-whats-next">Recap, and what’s next</a></li>
+  <li><a href="#references-and-resources" id="toc-references-and-resources" class="nav-link" data-scroll-target="#references-and-resources">References and Resources</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.dev/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/blob/main/modules/m1-intro-to-ml/m1-intro-to-ml.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m1-intro-to-ml/index.html">M1 · Why AI/ML for Policy?</a></li><li class="breadcrumb-item"><a href="../../modules/m1-intro-to-ml/m1-intro-to-ml.html">Why AI/ML for Policy? (notebook)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">M1 — Why AI/ML for Policy?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>AI &amp; Machine Learning for Economics Research</strong> · CEGA–UNU-WIDER workshop · Day 1, 1:20 – 2:00 PM</p>
+<p>Why AI/ML for policy? What is ML, and how is it different from the causal-inference toolkit you already know? What are the three ingredients every ML algorithm is built from (representation, evaluation, optimization)? We’ll also preview two ideas that come back all week: the supervised/unsupervised split and why “it worked on my test set” is not the same as “it will work in the field.”</p>
+<section id="from-explaining-to-predicting" class="level2">
+<h2 class="anchored" data-anchor-id="from-explaining-to-predicting">From explaining to predicting</h2>
+<p>Most empirical economics training centers on <strong>causal inference</strong>: specify a model of how the world works, <span class="math inline">\(Y = \alpha + \beta X + \epsilon\)</span>, and get an unbiased, interpretable estimate of <span class="math inline">\(\beta\)</span>. The methods commonly used by empirical economists and program evaluation practitioners — experiments, difference-in-differences, instrumental variables, regression discontinuity — are different answers to the same question: <em>what is a credible counterfactual, and under what assumption does comparing groups recover it?</em></p>
+<p>Machine learning asks a different question. Instead of “is <span class="math inline">\(\hat\beta\)</span> an unbiased estimate of a causal effect?”, ML asks “is <span class="math inline">\(\hat Y\)</span> an accurate, generalizable prediction?” This isn’t a better or worse goal than causal inference — it’s a different one, and plenty of policy problems are genuinely <strong>prediction problems</strong>: who is most likely to be poor and should be targeted for a transfer program, which health facilities are at risk of stocking out, which farms are at risk of a bad harvest this season. For questions like these, you don’t need to know <em>why</em> — you need an estimate that generalizes to a case you haven’t seen yet.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Econometrics</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starting point</td>
+<td>A model of the data-generating process</td>
+<td>A model class flexible enough to fit the data</td>
+</tr>
+<tr class="even">
+<td>Goal</td>
+<td>Unbiased, interpretable <span class="math inline">\(\hat\beta\)</span></td>
+<td>Accurate, generalizable <span class="math inline">\(\hat Y\)</span></td>
+</tr>
+<tr class="odd">
+<td>Main enemy</td>
+<td>Confounding / endogeneity</td>
+<td>Overfitting</td>
+</tr>
+<tr class="even">
+<td>Validated by</td>
+<td>Identifying assumptions</td>
+<td>Held-out data</td>
+</tr>
+</tbody>
+</table>
+<p>Both toolkits matter for policy work, and the frontier increasingly combines them — e.g.&nbsp;using ML to predict an outcome and then asking a causal question about the predicted groups, or using causal methods to validate an ML-based targeting rule. This workshop focuses on the ML side.</p>
+</section>
+<section id="what-is-machine-learning-really" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-machine-learning-really">What is machine learning, really?</h2>
+<blockquote class="blockquote">
+<p>“Machine learning (ML) is a field of study concerned with algorithms that learn from data and <strong>generalize to unseen data</strong>, rather than following hand-written rules” - Wikipedia.</p>
+</blockquote>
+<p>At it’s very core ML is a form of programming. However, unlike tradidtional programming, where the Data and programs are inputs that are fed to the computer to produce the ouput, ML methods are built on feeding the computer teh Data and the output to produce a program.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="ml-vs-programming.png" class="img-fluid figure-img"></p>
+<figcaption>Traditional programming feeds data and a program into the computer to get an output; machine learning feeds data and the output into the computer to get a program.</figcaption>
+</figure>
+</div>
+<p>There are tens of thousands of ML algorithms, but every one of them is built from the same three ingredients (<a href="https://dl.acm.org/doi/10.1145/2347736.2347755">Domingos, 2012</a>):</p>
+<ol type="1">
+<li><strong>Representation</strong> — the model, or hypothesis class. What shape of function can the algorithm even express? A line? A tree? A weighted vote of nearby points?</li>
+<li><strong>Evaluation</strong> — the objective function used to tell a good model from a bad one: accuracy, squared error, F1, log-likelihood.</li>
+<li><strong>Optimization</strong> — the search procedure used to find the best-scoring representation: gradient descent, greedy splitting, convex optimization.</li>
+</ol>
+<p>You’ll meet many representations this week — here’s the map:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Representation</th>
+<th>Typical evaluation</th>
+<th>Typical optimization</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k-Nearest Neighbors (M2a)</td>
+<td>vote of nearby training points</td>
+<td>accuracy, F1</td>
+<td>none — just search at prediction time</td>
+</tr>
+<tr class="even">
+<td>Support Vector Machine (M2b)</td>
+<td>maximum-margin hyperplane</td>
+<td>hinge loss</td>
+<td>convex / quadratic programming</td>
+</tr>
+<tr class="odd">
+<td>Decision trees &amp; random forests (M3a)</td>
+<td>recursive if/else splits</td>
+<td>Gini / information gain</td>
+<td>greedy recursive partitioning</td>
+</tr>
+<tr class="even">
+<td>Ridge &amp; LASSO (M3b)</td>
+<td>linear model with a complexity penalty</td>
+<td>penalized squared error</td>
+<td>convex optimization / coordinate descent</td>
+</tr>
+<tr class="odd">
+<td>XGBoost &amp; LightGBM (M3c)</td>
+<td>additive ensemble of trees</td>
+<td>penalized loss, fit stage-wise</td>
+<td>gradient boosting</td>
+</tr>
+<tr class="even">
+<td>Earth embeddings (M4)</td>
+<td>learned vector representation of a location</td>
+<td>reconstruction / contrastive loss</td>
+<td>gradient descent (neural network)</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that “representation” does a lot of the talking in that table — and in practice it’s common to fixate on picking a model, when, as we’ll see today, <em>feature engineering, data quantity, and honest evaluation usually matter more than which box you tick.</em></p>
+</section>
+<section id="supervised-vs.-unsupervised-learning" class="level2">
+<h2 class="anchored" data-anchor-id="supervised-vs.-unsupervised-learning">Supervised vs.&nbsp;unsupervised learning</h2>
+<p>The single most important fork in the ML road is whether you have <strong>labels</strong>.</p>
+<section id="supervised-learning-you-know-the-right-answer-for-some-data" class="level3">
+<h3 class="anchored" data-anchor-id="supervised-learning-you-know-the-right-answer-for-some-data">Supervised learning: you know the right answer (for some data)</h3>
+<p>You have examples <span class="math inline">\((X_i, Y_i)\)</span> where <span class="math inline">\(Y_i\)</span> is observed — pass/fail, poor/not poor, yield in kg/ha — and the goal is to learn a function mapping <span class="math inline">\(X \to Y\)</span> well enough to predict <span class="math inline">\(Y\)</span> for new <span class="math inline">\(X\)</span>’s where it isn’t observed.</p>
+<p><strong>Examples:</strong> predicting household poverty status from survey or satellite features, classifying whether a loan applicant will default, estimating crop yield from weather and soil data, flagging which health facilities are at risk of stocking out, forecasting a region’s unemployment rate next quarter. In each case you have historical cases where the outcome <em>is</em> known, and the goal is to generalize to cases where it isn’t yet.</p>
+<p><strong>Methods we’ll cover this week:</strong> k-Nearest Neighbors and Support Vector Machines (M2); regression trees, random forests, ridge/LASSO, and gradient-boosted trees like XGBoost and LightGBM (M3). Every row in the representation/evaluation/optimization table above is a supervised method, and nearly every module this week — M2, M3, and the predictive heart of M5 — lives in this half of the fork.</p>
+</section>
+<section id="unsupervised-learning-there-is-no-y" class="level3">
+<h3 class="anchored" data-anchor-id="unsupervised-learning-there-is-no-y">Unsupervised learning: there is no <span class="math inline">\(Y\)</span></h3>
+<p>You only have <span class="math inline">\(X\)</span>’s, and the goal is to discover structure: groups that behave similarly, a lower-dimensional summary of many correlated variables, or a compressed representation that captures what matters about each observation.</p>
+<p><strong>Examples:</strong> grouping households or regions into similar “types” with no predefined category (clustering), collapsing dozens of correlated asset-ownership variables into a single wealth index (dimensionality reduction — you’ve probably used a close cousin of this already), flagging unusual transactions or outlier facilities with no labeled examples of “fraud” to learn from, and compressing a satellite image into a compact numeric summary of what a location looks like (representation learning).</p>
+<p><strong>Methods:</strong> k-means and hierarchical clustering for grouping; Principal Component Analysis (PCA) and related methods for dimensionality reduction; and, at the more modern end, self-supervised representation learning — the family of methods behind earth embeddings (M4) and large language models.</p>
+<p><strong>Earth embeddings — a worked example we’ll cover on Day 2 (M4):</strong> a satellite image of a 1km × 1km tile has no “label” attached to it. An earth embedding model learns, in an unsupervised (self-supervised) way, to compress that image into a vector of a few hundred numbers that preserves what’s visually and economically meaningful about the location; very basically, “this location looks more like <em>that</em> location than <em>this other</em> location.” Nobody tells the model what poverty, urbanization, or cropland means; it learns a general-purpose representation from the imagery alone. The payoff comes afterward: that unsupervised embedding becomes the <em>input features</em> (<span class="math inline">\(X\)</span>) to a supervised model — any row in the table above — that predicts something you do care about, like household consumption. This two-stage pattern, unsupervised representation learning followed by a supervised model on top — and it’s also exactly how large language models work, which we’ll come back to at the end of this session.</p>
+</section>
+</section>
+<section id="a-quick-primer-on-the-tools" class="level2">
+<h2 class="anchored" data-anchor-id="a-quick-primer-on-the-tools">A quick primer on the tools</h2>
+<p>This is the first code in the workshop, so it’s worth pausing on what’s actually doing the work. Every notebook this week leans on the same three libraries:</p>
+<ul>
+<li><strong>NumPy</strong> (<code>numpy</code>) — the array-computing library underneath almost everything else in the Python data/ML stack. Datasets, model inputs, and model outputs all end up as NumPy arrays sooner or later.</li>
+<li><strong>Matplotlib</strong> (<code>matplotlib.pyplot</code>) — the plotting library used for every figure in this workshop. It’s lower-level than some newer alternatives, but it’s the most widely used, and what many other plotting libraries are themselves built on top of.</li>
+<li><strong>scikit-learn</strong> (<code>sklearn</code>) — the general-purpose machine learning toolkit this entire workshop is organized around. Its signature design choice is a single, consistent interface: build a model object, call <code>.fit(X, y)</code> to train it, call <code>.predict(X)</code> to get predictions — whether that model is k-NN, an SVM, a random forest, or a penalized regression. Train/test splitting, cross-validation, pipelines, and evaluation metrics (all used throughout this week) live in <code>sklearn</code> too.</li>
+</ul>
+<p><strong>If you want to go deeper:</strong> the single best starting point covering all three together is Jake VanderPlas’s free <em><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></em>. For quick official references instead, see NumPy’s <a href="https://numpy.org/doc/stable/user/quickstart.html">quickstart</a>, Matplotlib’s <a href="https://matplotlib.org/stable/tutorials/pyplot.html">pyplot tutorial</a>, and scikit-learn’s <a href="https://scikit-learn.org/stable/getting_started.html">Getting Started</a> guide.</p>
+<div id="cell-9" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup by first importing the necessary libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># numpy for basic arithmetic operations, and matplotlib for all the visualization needs</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># then the sklearn library which will be our main library of ML model functions</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> mean_squared_error, r2_score</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GroupKFold, KFold, cross_val_score, train_test_split</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsRegressor, NearestNeighbors</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures, StandardScaler</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: make sure to always set your seed at the beginning of any reproducible ML workflow</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>SEED <span class="op">=</span> <span class="dv">42</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(SEED)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># You can adjust your preferences for how you would like your plots to render in your session</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({<span class="st">"figure.dpi"</span>: <span class="dv">110</span>, <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="other-flavors-semi-supervised-and-reinforcement-learning" class="level3">
+<h3 class="anchored" data-anchor-id="other-flavors-semi-supervised-and-reinforcement-learning">Other flavors: semi-supervised and reinforcement learning</h3>
+<p>Supervised and unsupervised cover most of what we’ll go over this week, but two other flavors are worth knowing by name, because you’ll run into both in applied work:</p>
+<ul>
+<li><strong>Semi-supervised learning</strong> sits between the two: you have a small amount of labeled data and a much larger amount of unlabeled data, and the goal is to use the unlabeled data to learn a better model than the labels alone would support. This is extremely common in development settings — household surveys with ground-truth labels are expensive and sparse, while satellite imagery, mobile phone records, and administrative data are comparatively abundant and unlabeled. The earth-embeddings pipeline above is itself a cousin of this idea: an unsupervised step on abundant unlabeled imagery, followed by a supervised step on the scarce labeled survey data.</li>
+<li><strong>Reinforcement learning</strong> is a different paradigm entirely: an agent takes a sequence of actions in an environment and learns from the rewards those actions produce, rather than from a fixed, pre-labeled dataset. It’s less central to the models in this workshop, but it shows up in two places you’ll care about: adaptive policy experiments (e.g., a bandit algorithm that reallocates a cash-transfer budget toward better-performing arms as evidence accumulates, instead of waiting for a single fixed trial to conclude), and — as we’ll see at the end of this session — reinforcement learning from human feedback (RLHF) is one of the key ingredients that turns a raw pretrained language model into a usable assistant.</li>
+</ul>
+</section>
+</section>
+<section id="fitting-generalizing-and-the-traintest-split" class="level2">
+<h2 class="anchored" data-anchor-id="fitting-generalizing-and-the-traintest-split">Fitting, generalizing, and the train/test split</h2>
+<p>Any sufficiently flexible representation can fit your training data <em>perfectly</em>. A model that memorizes the training set (<span class="math inline">\(R^2\)</span> near 1, zero training error) often performs <em>worse</em> on new data than a simpler model, because it has fit the noise, not the signal. This is <strong>overfitting</strong>, and guarding against it is a central organizing idea of applied ML.</p>
+<p>The standard defense: split your data before you do anything else. This is the main build out of any ML model, including all models we will cover this workshop. You need a section of the data to build a model that learns how to effeciently predict the output, then you test your model and judge how good or bad it does, by running it on a completely new set of data unseen by the model.</p>
+<ul>
+<li><strong>Training set</strong> — fit the model’s parameters here.</li>
+<li><strong>Test set</strong> — touch this <em>once</em>, at the very end, to report performance. If you tune anything based on test-set performance, it stops being a valid test set.</li>
+<li><strong>Validation set (or k-fold cross-validation)</strong> — a third split, or a resampling scheme, used to tune hyperparameters (we will get to what are hyperparameters; like <span class="math inline">\(k\)</span> in k-NN, or tree depth) without touching the test set.</li>
+</ul>
+<p>The code below makes the overfitting curve concrete: we fit polynomials of increasing degree to noisy data, and track error on the data used to fit the model vs.&nbsp;a held-out set it has never seen.</p>
+<div id="cell-12" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generalization and overfitting: fit polynomials of increasing degree</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (a fresh, independently-seeded generator -- so this demo is reproducible</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># regardless of how many random draws happened in earlier cells)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Remember to set your seed up above at the beginning of every workbook</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>local_rng <span class="op">=</span> np.random.default_rng(SEED)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># now let us generate a synthetic data of X and Y </span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">60</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.sort(local_rng.uniform(<span class="dv">0</span>, <span class="dv">10</span>, n))</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>y_true <span class="op">=</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> np.sin(<span class="fl">0.8</span> <span class="op">*</span> x)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> y_true <span class="op">+</span> local_rng.normal(<span class="dv">0</span>, <span class="fl">0.8</span>, n)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># remember splitting the data into test and training sections</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>x_train, x_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    x.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), y, test_size<span class="op">=</span><span class="fl">0.3</span>, random_state<span class="op">=</span>SEED</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. FIRST: Visualize the actual curve fits (Underfitting vs. Good Fit vs. Overfitting)</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>x_grid <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">10</span>, <span class="dv">300</span>).reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>y_true_grid <span class="op">=</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> np.sin(<span class="fl">0.8</span> <span class="op">*</span> x_grid.ravel())</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>demo_degrees <span class="op">=</span> [</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span>, <span class="st">"Underfit (degree 1) — misses the pattern"</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">4</span>, <span class="st">"Good fit (degree 4) — generalizes well"</span>),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">15</span>, <span class="st">"Overfit (degree 15) — chases noise &amp; fails on test data"</span>),</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="fl">4.5</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, (d, title) <span class="kw">in</span> <span class="bu">zip</span>(axes, demo_degrees):</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> Pipeline([</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"poly"</span>, PolynomialFeatures(degree<span class="op">=</span>d)),</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"scaler"</span>, StandardScaler()),</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"linreg"</span>, LinearRegression()),</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    ]).fit(x_train, y_train)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    y_pred_grid <span class="op">=</span> model.predict(x_grid)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    ax.plot(x_grid, y_true_grid, <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="st">"true function"</span>)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    ax.scatter(x_train, y_train, color<span class="op">=</span><span class="st">"#2a9d8f"</span>, alpha<span class="op">=</span><span class="fl">0.85</span>, label<span class="op">=</span><span class="st">"train data (seen)"</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    ax.scatter(x_test, y_test, color<span class="op">=</span><span class="st">"#e76f51"</span>, marker<span class="op">=</span><span class="st">"X"</span>, s<span class="op">=</span><span class="dv">60</span>, alpha<span class="op">=</span><span class="fl">0.9</span>, label<span class="op">=</span><span class="st">"test data (new)"</span>)</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    ax.plot(x_grid, y_pred_grid, color<span class="op">=</span><span class="st">"#264653"</span>, linewidth<span class="op">=</span><span class="fl">2.2</span>, label<span class="op">=</span><span class="st">"model prediction"</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(y.<span class="bu">min</span>() <span class="op">-</span> <span class="fl">1.5</span>, y.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">1.5</span>)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    ax.set_title(title, fontsize<span class="op">=</span><span class="fl">10.5</span>)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"y"</span>)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(loc<span class="op">=</span><span class="st">"upper right"</span>, fontsize<span class="op">=</span><span class="fl">8.5</span>)</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. SECOND: "Engineer" the complexity across degrees 1 to 15 and plot train vs. test errors</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>degrees <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">16</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>train_errors, test_errors <span class="op">=</span> [], []</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d <span class="kw">in</span> degrees:</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> Pipeline([</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"poly"</span>, PolynomialFeatures(degree<span class="op">=</span>d)),</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"scaler"</span>, StandardScaler()),</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"linreg"</span>, LinearRegression()),</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    ]).fit(x_train, y_train)</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    train_errors.append(mean_squared_error(y_train, model.predict(x_train)))</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    test_errors.append(mean_squared_error(y_test, model.predict(x_test)))</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.2</span>))</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>ax.plot(degrees, train_errors, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"training error"</span>, color<span class="op">=</span><span class="st">"#2a9d8f"</span>)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>ax.plot(degrees, test_errors, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"test error"</span>, color<span class="op">=</span><span class="st">"#e76f51"</span>)</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>ax.set_yscale(<span class="st">"log"</span>)</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"polynomial degree (model complexity)"</span>)</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"mean squared error (log scale)"</span>)</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Training error always improves with complexity — test error doesn't"</span>)</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>best_degree <span class="op">=</span> degrees[<span class="bu">int</span>(np.argmin(test_errors))]</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best degree by test error: </span><span class="sc">{</span>best_degree<span class="sc">}</span><span class="ss"> "</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"(training error keeps dropping all the way to degree </span><span class="sc">{</span><span class="bu">max</span>(degrees)<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m1-intro-to-ml_files/figure-html/cell-3-output-1.png" width="1639" height="484" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m1-intro-to-ml_files/figure-html/cell-3-output-2.png" width="724" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best degree by test error: 5 (training error keeps dropping all the way to degree 15)</code></pre>
+</div>
+</div>
+<p>Notce how our model can learn almost perfectly to predict the output in the training set (near zero error), however it becomes increasingly worse at learning anything about the world of data living outside the dataset we have (remember test set never gets seen by the model). There is always a sweet spot of complexity where the test error is minimized. In our synthetic example above, it is somewhere between the 4th and 5th polynomials.</p>
+<section id="does-that-same-complexity-curve-look-the-same-out-of-domain" class="level3">
+<h3 class="anchored" data-anchor-id="does-that-same-complexity-curve-look-the-same-out-of-domain">Does that same complexity curve look the same out-of-domain?</h3>
+<p>The test-error curve above answers “how does error change with complexity, for more of the same kind of data?” Here’s the same question asked a different way: what happens to that curve if, instead of a held-out set from the same process, we evaluate on a small sample from just beyond the range the model was trained on? Let us look at an example of that case…</p>
+<div id="cell-15" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The same complexity sweep, now also evaluated on an out-of-domain sample</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># let us create a synthetic set up where we have out of domain X's to predict on</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>x_ext <span class="op">=</span> np.sort(local_rng.uniform(<span class="dv">10</span>, <span class="fl">11.5</span>, <span class="dv">40</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>y_ext <span class="op">=</span> <span class="dv">3</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> np.sin(<span class="fl">0.8</span> <span class="op">*</span> x_ext) <span class="op">+</span> local_rng.normal(<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="dv">40</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>x_ext <span class="op">=</span> x_ext.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># introduce the complexities</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>degrees_ext <span class="op">=</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">13</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>test_errors_ext, external_errors <span class="op">=</span> [], []</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> d <span class="kw">in</span> degrees_ext:</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    model <span class="op">=</span> Pipeline([</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"poly"</span>, PolynomialFeatures(degree<span class="op">=</span>d)),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"scaler"</span>, StandardScaler()),</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        (<span class="st">"linreg"</span>, LinearRegression()),</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    ]).fit(x_train, y_train)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    test_errors_ext.append(mean_squared_error(y_test, model.predict(x_test)))</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    external_errors.append(mean_squared_error(y_ext, model.predict(x_ext)))</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># now let us plot</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.2</span>))</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>ax.plot(degrees_ext, test_errors_ext, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"test error (same domain)"</span>, color<span class="op">=</span><span class="st">"#e76f51"</span>)</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>ax.plot(degrees_ext, external_errors, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"external validation error (new domain)"</span>, color<span class="op">=</span><span class="st">"#6a4c93"</span>)</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>ax.set_yscale(<span class="st">"log"</span>)</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"polynomial degree (model complexity)"</span>)</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"mean squared error (log scale)"</span>)</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Same complexity sweep -- a very different story out-of-domain"</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="co"># let us extract the error-minimizing set up</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>best_by_test <span class="op">=</span> degrees_ext[<span class="bu">int</span>(np.argmin(test_errors_ext))]</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>best_by_ext <span class="op">=</span> degrees_ext[<span class="bu">int</span>(np.argmin(external_errors))]</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best degree by (same-domain) test error: </span><span class="sc">{</span>best_by_test<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Best degree by external-validation error: </span><span class="sc">{</span>best_by_ext<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m1-intro-to-ml_files/figure-html/cell-4-output-1.png" width="704" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Best degree by (same-domain) test error: 5
+Best degree by external-validation error: 4</code></pre>
+</div>
+</div>
+<p>Same-domain test error picks out a moderately complex model as “best.” But external-validation error — measured on points from just outside the training range — is higher at nearly every degree, and it <em>explodes</em> well before test error shows much sign of trouble. A model can look perfectly healthy on your test set and still be dangerously overfit to the specific domain your training data happened to come from. We’ll come back to concrete external-validation strategies later in this notebook — but first, there’s a more basic problem worth fixing: can we even trust the test-set number itself?</p>
+</section>
+</section>
+<section id="hyperparameters" class="level2">
+<h2 class="anchored" data-anchor-id="hyperparameters">Hyperparameters</h2>
+<p>A model’s <strong>parameters</strong> are the numbers it learns from data during fitting — the weights in a linear model, the splits in a tree. Its <strong>hyperparameters</strong> are the choices you make <em>before</em> fitting that control how that learning happens, and are not learned from the training data the same way: <span class="math inline">\(k\)</span> in k-NN, the kernel and <span class="math inline">\(C\)</span> in an SVM, a tree’s maximum depth, the regularization strength <span class="math inline">\(\alpha\)</span> in ridge/LASSO, the learning rate and number of rounds in XGBoost or LightGBM. You’ll tune a hyperparameter like one of these in almost every module this week.</p>
+<p>The trap is the same one from the overfitting curve above: you cannot pick a hyperparameter by checking which value fits the <em>training</em> data best — that will always point you toward the most complex option available. Hyperparameters have to be chosen using data the model wasn’t fit on, which is exactly the problem cross-validation (next) exists to solve well.</p>
+<p>Feature engineering and preprocessing choices are themselves part of model selection, and that raises the same question hyperparameters did a moment ago: if the test set is off-limits while you’re making these choices, what <em>do</em> you evaluate against? That’s exactly what cross-validation is for.</p>
+</section>
+<section id="cross-validation-how-much-do-you-trust-a-single-test-set-number" class="level2">
+<h2 class="anchored" data-anchor-id="cross-validation-how-much-do-you-trust-a-single-test-set-number">Cross-validation: how much do you trust a single test-set number?</h2>
+<p>A single train/test split has a caveat: the number you get out of it depends partly on <em>which</em> observations happened to land in the test set. With only a modest number of held-out points, an unlucky (or lucky) split can make a model look considerably worse (or better) than it really is — and if you use that single split to choose between models or hyperparameters, you risk picking the model that got lucky, not the model that’s actually best.</p>
+<p><strong>k-fold cross-validation</strong> fixes this by not relying on any single split:</p>
+<ol type="1">
+<li>Randomly partition the data into <span class="math inline">\(k\)</span> folds (5 and 10 are common choices).</li>
+<li>For each fold in turn, train on the other <span class="math inline">\(k-1\)</span> folds and evaluate on the held-out fold.</li>
+<li>Average performance across all <span class="math inline">\(k\)</span> folds.</li>
+</ol>
+<p>Every observation is used for both training and evaluation (just never at the same time), and the final score is an average over <span class="math inline">\(k\)</span> estimates instead of one. The demonstration below makes the payoff concrete: we repeatedly re-split the <em>same</em> dataset at random, and ask “which polynomial degree looks best?” — once using a single train/test split each time, and once using 5-fold cross-validation each time.</p>
+<div id="cell-20" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Why cross-validation matters: how stable is "the best model," really?</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># noe let us demonstrate with the synthetic data  we generated above</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>n_repeats <span class="op">=</span> <span class="dv">150</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>candidate_degrees <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">13</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>x_full, y_full <span class="op">=</span> x.reshape(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>), y  <span class="co"># reuse the dataset from the cell above</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># This is a user created function to do what we did above. Randomly split teh data into train and test and select the set up that optimzies performance </span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># in this function we are running the model under various random seeds, and then we are storing the error and the </span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># polynomial choice that minimizes the error term. </span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> best_degree_single_split(seed):</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    x_tr, x_te, y_tr, y_te <span class="op">=</span> train_test_split(x_full, y_full, test_size<span class="op">=</span><span class="fl">0.3</span>, random_state<span class="op">=</span>seed)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> []</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> candidate_degrees:</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        model <span class="op">=</span> Pipeline([</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"poly"</span>, PolynomialFeatures(d)),</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"scaler"</span>, StandardScaler()),</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"linreg"</span>, LinearRegression()),</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        ]).fit(x_tr, y_tr)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        errors.append(mean_squared_error(y_te, model.predict(x_te)))</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> candidate_degrees[<span class="bu">int</span>(np.argmin(errors))]</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Now let us introduce cross validation. We are going to do the same as we did above except now we are </span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"># going to split the data into 5 chunks and we are going to rotate the roles of the each of the rounds </span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co"># each of the chunks will be the test set once. Simillarly we will store the performance. </span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> best_degree_cv(seed):</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    errors <span class="op">=</span> []</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> candidate_degrees:</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>        model <span class="op">=</span> Pipeline([</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"poly"</span>, PolynomialFeatures(d)),</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"scaler"</span>, StandardScaler()),</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>            (<span class="st">"linreg"</span>, LinearRegression()),</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        ])</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>        scores <span class="op">=</span> cross_val_score(</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>            model, x_full, y_full, cv<span class="op">=</span>KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>seed),</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>            scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>,</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>        errors.append(<span class="op">-</span>scores.mean())</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> candidate_degrees[<span class="bu">int</span>(np.argmin(errors))]</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="co"># now let us execute the functions</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>single_split_choices <span class="op">=</span> [best_degree_single_split(seed) <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(n_repeats)]</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>cv_choices <span class="op">=</span> [best_degree_cv(seed) <span class="cf">for</span> seed <span class="kw">in</span> <span class="bu">range</span>(n_repeats)]</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="co">#... and visualize the results</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.arange(<span class="fl">0.5</span>, <span class="bu">max</span>(candidate_degrees) <span class="op">+</span> <span class="fl">1.5</span>)</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">4.2</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].hist(single_split_choices, bins<span class="op">=</span>bins, color<span class="op">=</span><span class="st">"#e76f51"</span>, rwidth<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="ss">f"Chosen by a single train/test split</span><span class="ch">\n</span><span class="ss">(std. dev. of choice: </span><span class="sc">{</span>np<span class="sc">.</span>std(single_split_choices)<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].hist(cv_choices, bins<span class="op">=</span>bins, color<span class="op">=</span><span class="st">"#2a9d8f"</span>, rwidth<span class="op">=</span><span class="fl">0.85</span>)</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="ss">f"Chosen by 5-fold cross-validation</span><span class="ch">\n</span><span class="ss">(std. dev. of choice: </span><span class="sc">{</span>np<span class="sc">.</span>std(cv_choices)<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">'polynomial degree selected as "best"'</span>)</span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="ss">f"number of repeats (out of </span><span class="sc">{</span>n_repeats<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Single-split selection is all over the place: "</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(<span class="bu">set</span>(single_split_choices))<span class="sc">}</span><span class="ss"> different degrees were picked at least once."</span>)</span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cross-validation is far more consistent: "</span></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(<span class="bu">set</span>(cv_choices))<span class="sc">}</span><span class="ss"> different degrees were picked at least once."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m1-intro-to-ml_files/figure-html/cell-5-output-1.png" width="1199" height="451" class="figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Single-split selection is all over the place: 9 different degrees were picked at least once.
+Cross-validation is far more consistent: 4 different degrees were picked at least once.</code></pre>
+</div>
+</div>
+<p>Cross-validation doesn’t remove overfitting and it doesn’t fix the out-of-domain problem from the plot above — it only makes the <em>same-domain</em> performance estimate trustworthy, by averaging away the luck of any one split. That’s necessary, but as the external-validation error curve just showed, it is not sufficient on its own.</p>
+</section>
+<section id="beyond-the-test-set-external-validation-for-out-of-domain-deployment" class="level2">
+<h2 class="anchored" data-anchor-id="beyond-the-test-set-external-validation-for-out-of-domain-deployment">Beyond the test set: external validation for out-of-domain deployment</h2>
+<p>A random train/test split (or k-fold CV) only tells you how well a model generalizes to <em>more of the same kind of data</em>. It says nothing about whether the model works somewhere it has never seen any ground truth at all. A classic pattern in this literature, including the Nigeria flagship project you’ll work on: train a model on survey-linked satellite features in places with household survey data, then apply it to predict poverty in places and times with <em>no survey to check against</em>. A test-set accuracy number computed only on the training country tells you almost nothing about how trustworthy those out-of-sample, out-of-country predictions are.</p>
+<p>Reviewers and editors are increasingly aware of this gap, and it’s now common to be asked explicitly: <em>how do you know this generalizes beyond where you validated it?</em> There’s no single correct answer, but here are strategies researchers reach for, roughly in order of how strong the evidence is:</p>
+<ol type="1">
+<li><strong>Proxy-outcome gut checks.</strong> Compare your predictions to an independent variable that should move with the true outcome even though it isn’t the outcome itself — nighttime lights, cell-phone airtime purchases, an older or coarser survey. Agreement doesn’t prove your model is right, but strong <em>disagreement</em> is a red flag worth catching before publication.</li>
+<li><strong>New primary data, collected for validation.</strong> If budget allows, field a small survey in the deployment region specifically to create an honest, never-seen-in-training holdout set. This is the gold standard, and the most expensive option.</li>
+<li><strong>Aggregate statistics as a sanity check.</strong> Compare summary statistics of your predictions (e.g., mean predicted wealth by district) against independent published aggregates — census figures, WDI/DHS summary tables, administrative poverty rates — and check whether the <em>rankings</em> and <em>trends</em> line up, even if individual predictions can’t be validated.</li>
+<li><strong>Spatial or temporal cross-validation.</strong> The same cross-validation idea from above, with one change: instead of randomly splitting observations into folds, hold out entire clusters, regions, or time periods. Random CV answers “how well do I interpolate within my sample?” Spatial/temporal CV answers the harder, more policy-relevant question: “how well do I extrapolate to a place or time I didn’t train on?” The code below shows how far apart those two answers can be.</li>
+<li><strong>Feature engineering for transfer.</strong> Favor features that are physically or economically meaningful and likely to mean the same thing everywhere (e.g., a vegetation index, distance to the nearest market) over features that are really encoding <em>location</em> under the hood (e.g., a country or cluster fixed effect) and won’t exist for a place you haven’t trained on.</li>
+<li><strong>Visualizing feature-space overlap.</strong> Project your training-domain and deployment-domain features into two dimensions (PCA, t-SNE, UMAP) and check whether the deployment data actually falls inside the region of feature space your model was trained on. If the deployment cloud sits entirely outside the training cloud, no amount of model tuning fixes that — you have an <strong>extrapolation</strong> problem, not a modeling problem.</li>
+</ol>
+<p>The two code cells below illustrate (6) and (4) directly, using a synthetic “Country A” (has survey labels, used for training) and “Country B” (no labels — the deployment target).</p>
+<div id="cell-23" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># External validation: does the deployment domain overlap the training domain?</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>n_a, n_b <span class="op">=</span> <span class="dv">300</span>, <span class="dv">150</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Country A: training domain, with a known outcome</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>X_a <span class="op">=</span> rng.normal(loc<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>], scale<span class="op">=</span>[<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], size<span class="op">=</span>(n_a, <span class="dv">3</span>))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>wealth_a <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> X_a[:, <span class="dv">0</span>] <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> X_a[:, <span class="dv">1</span>] <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, n_a)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>poor_a <span class="op">=</span> (wealth_a <span class="op">&lt;</span> np.median(wealth_a)).astype(<span class="bu">int</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Country B: deployment domain, shifted features, no ground truth available</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>X_b <span class="op">=</span> rng.normal(loc<span class="op">=</span>[<span class="fl">1.8</span>, <span class="op">-</span><span class="fl">1.2</span>, <span class="fl">0.5</span>], scale<span class="op">=</span>[<span class="fl">0.8</span>, <span class="fl">1.3</span>, <span class="fl">1.0</span>], size<span class="op">=</span>(n_b, <span class="dv">3</span>))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">2</span>, random_state<span class="op">=</span>SEED).fit(X_a)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>Za, Zb <span class="op">=</span> pca.transform(X_a), pca.transform(X_b)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">11</span>, <span class="fl">4.4</span>))</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].scatter(Za[:, <span class="dv">0</span>], Za[:, <span class="dv">1</span>], c<span class="op">=</span>poor_a, cmap<span class="op">=</span><span class="st">"coolwarm"</span>, s<span class="op">=</span><span class="dv">25</span>, label<span class="op">=</span><span class="st">"Country A (training, labeled)"</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].scatter(Zb[:, <span class="dv">0</span>], Zb[:, <span class="dv">1</span>], c<span class="op">=</span><span class="st">"0.2"</span>, marker<span class="op">=</span><span class="st">"x"</span>, s<span class="op">=</span><span class="dv">25</span>, label<span class="op">=</span><span class="st">"Country B (deployment, unlabeled)"</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Feature space (PCA): does B overlap A?"</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"PC 1"</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"PC 2"</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="co"># How far is each Country B point from the training data it would actually be judged against?</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>nn <span class="op">=</span> NearestNeighbors(n_neighbors<span class="op">=</span><span class="dv">2</span>).fit(Za)</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>dist_a_to_a <span class="op">=</span> nn.kneighbors(Za)[<span class="dv">0</span>][:, <span class="dv">1</span>]         <span class="co"># each A point's nearest *other* A point</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>dist_b_to_a <span class="op">=</span> nn.kneighbors(Zb, n_neighbors<span class="op">=</span><span class="dv">1</span>)[<span class="dv">0</span>][:, <span class="dv">0</span>]  <span class="co"># each B point's nearest A point</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].hist(dist_a_to_a, bins<span class="op">=</span><span class="dv">20</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"A to nearest A (baseline)"</span>, color<span class="op">=</span><span class="st">"#2a9d8f"</span>)</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].hist(dist_b_to_a, bins<span class="op">=</span><span class="dv">20</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"B to nearest A (deployment gap)"</span>, color<span class="op">=</span><span class="st">"#e76f51"</span>)</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"How far is the deployment domain</span><span class="ch">\n</span><span class="st">from anything we trained on?"</span>)</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"distance in PCA space"</span>)</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="m1-intro-to-ml_files/figure-html/cell-6-output-1.png" width="1199" height="473" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-24" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># External validation: spatial (grouped) cross-validation vs. naive random cross-validation</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>n_clusters, per_cluster <span class="op">=</span> <span class="dv">20</span>, <span class="dv">15</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>cluster_id <span class="op">=</span> np.repeat(np.arange(n_clusters), per_cluster)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>cluster_centers <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">10</span>, <span class="dv">10</span>, size<span class="op">=</span>(n_clusters, <span class="dv">2</span>))   <span class="co"># villages scattered over a map</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>cluster_effect <span class="op">=</span> rng.normal(<span class="dv">0</span>, <span class="fl">2.0</span>, n_clusters)                <span class="co"># an unobserved, village-level shock</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Coordinates are tight within a village and far apart across villages -- like real survey clusters</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>coords <span class="op">=</span> cluster_centers[cluster_id] <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.3</span>, (n_clusters <span class="op">*</span> per_cluster, <span class="dv">2</span>))</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>y_spatial <span class="op">=</span> cluster_effect[cluster_id] <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.5</span>, n_clusters <span class="op">*</span> per_cluster)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> KNeighborsRegressor(n_neighbors<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>random_mse <span class="op">=</span> <span class="op">-</span>cross_val_score(</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    model, coords, y_spatial, cv<span class="op">=</span>KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span>SEED),</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>,</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>).mean()</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>spatial_mse <span class="op">=</span> <span class="op">-</span>cross_val_score(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    model, coords, y_spatial, cv<span class="op">=</span>GroupKFold(<span class="dv">5</span>), groups<span class="op">=</span>cluster_id,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    scoring<span class="op">=</span><span class="st">"neg_mean_squared_error"</span>,</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>).mean()</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Random k-fold CV error   (folds mix points from the same village): </span><span class="sc">{</span>random_mse<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Spatial (grouped) CV error (entire villages held out):             </span><span class="sc">{</span>spatial_mse<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Random CV looks better only because a left-out point's nearest neighbors are usually"</span>)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"from its own village -- the model is quietly memorizing village-level shocks it will"</span>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"never see again once it's deployed to a village it didn't train on."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Random k-fold CV error   (folds mix points from the same village): 0.44
+Spatial (grouped) CV error (entire villages held out):             5.83
+
+Random CV looks better only because a left-out point's nearest neighbors are usually
+from its own village -- the model is quietly memorizing village-level shocks it will
+never see again once it's deployed to a village it didn't train on.</code></pre>
+</div>
+</div>
+</section>
+<section id="where-do-llms-fit-into-all-of-this" class="level2">
+<h2 class="anchored" data-anchor-id="where-do-llms-fit-into-all-of-this">Where do LLMs fit into all of this?</h2>
+<p>Everything above still applies to large language models — they just turn all three dials up at once.</p>
+<ul>
+<li><strong>Representation</strong>: a transformer is still “just” a representation — an extremely flexible function class — but instead of being trained to predict a labeled <span class="math inline">\(Y\)</span>, it is pretrained to predict the next word in enormous amounts of unlabeled text. That’s unsupervised (self-supervised) representation learning, at the scale of the internet instead of a grid of satellite tiles. The resulting embeddings of words, sentences, and documents are the text equivalent of the earth embeddings from M4.</li>
+<li><strong>Evaluation</strong>: pretraining is evaluated with something close to prediction accuracy (next-token likelihood), but the capabilities you actually care about — is this answer helpful, correct, safe — need very different evaluation tools: benchmark suites, human preference comparisons, LLM-as-judge, and task-specific downstream metrics. Day 3’s M6b is entirely about getting this right for policy-relevant uses.</li>
+<li><strong>Optimization</strong>: still gradient descent — the same idea that fits a ridge regression in M3 — just distributed across enormous compute, on an enormous model, for an enormous number of steps.</li>
+</ul>
+<p>What’s genuinely new is what happens <em>after</em> pretraining: a supervised step (instruction-tuning, reinforcement learning from human feedback) reshapes a generic text predictor into something that follows instructions, and <em>prompting</em> becomes a new interface for using a model that doesn’t look anything like fitting a model to your own train/test split. Day 3’s M6a picks this up hands-on, building tools with local LLMs, and M6b asks the evaluation question properly: if there’s no clean test set and no ground-truth label, how do you know an LLM-based tool or intervention is actually working? You’ll recognize the answer — it leans on many of the same instincts as external validation above: proxy outcomes, held-out human judgment, and a healthy suspicion of performance numbers measured on a sample that looks nothing like the deployment setting.</p>
+</section>
+<section id="recap-and-whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="recap-and-whats-next">Recap, and what’s next</h2>
+<ul>
+<li>ML trades the causal-inference goal of an unbiased <span class="math inline">\(\hat\beta\)</span> for the prediction goal of an accurate, generalizable <span class="math inline">\(\hat Y\)</span>.</li>
+<li>Every algorithm = representation + evaluation + optimization.</li>
+<li>Supervised learning needs labels; unsupervised learning (like earth embeddings) finds structure without them — and the two combine, with unsupervised representations feeding supervised models downstream.</li>
+<li>A model is only as trustworthy as its evaluation: random train/test/CV measures interpolation, but real deployment often demands extrapolation, which calls for external validation.</li>
+<li>LLMs are the same three ingredients at a much larger scale, with a new supervised fine-tuning step and a much harder evaluation problem.</li>
+</ul>
+<p><strong>This afternoon:</strong> k-Nearest Neighbors (M2a), Support Vector Machines (M2b), and regression trees &amp; random forests (M3a) — three very different <em>representations</em> for prediction problems. <strong>Tomorrow:</strong> penalized regression and ensembles (M3b, M3c), earth embeddings (M4), and the flagship Nigeria poverty-prediction project (M5), where the external-validation ideas from today become very real.</p>
+</section>
+<section id="references-and-resources" class="level2">
+<h2 class="anchored" data-anchor-id="references-and-resources">References and Resources</h2>
+<p>Works cited or drawn on directly in this notebook:</p>
+<ul>
+<li>Domingos, P. (2012). <a href="https://dl.acm.org/doi/10.1145/2347736.2347755">A Few Useful Things to Know about Machine Learning</a>. <em>Communications of the ACM</em>, 55(10), 78–87. — source of the representation / evaluation / optimization framework.</li>
+<li>Wikipedia contributors. <a href="https://en.wikipedia.org/wiki/Machine_learning">Machine learning</a>. <em>Wikipedia</em>. — source of the opening definition.</li>
+<li>Mullainathan, S., &amp; Spiess, J. (2017). Machine Learning: An Applied Econometrics Approach. <em>Journal of Economic Perspectives</em>, 31(2), 87–106. — the prediction-vs-causal-inference framing in “From explaining to predicting.”</li>
+<li>Kleinberg, J., Ludwig, J., Mullainathan, S., &amp; Obermeyer, Z. (2015). Prediction Policy Problems. <em>American Economic Review: Papers &amp; Proceedings</em>, 105(5), 491–495.</li>
+<li>Jean, N., Burke, M., Xie, M., Davis, W. M., Lobell, D. B., &amp; Ermon, S. (2016). Combining satellite imagery and machine learning to predict poverty. <em>Science</em>, 353(6301), 790–794. — the satellite-embeddings-to-poverty-prediction pipeline referenced in the supervised/unsupervised section and in M4/M5.</li>
+<li>Yeh, C., Perez, A., Driscoll, A., Azzari, G., Tang, Z., Lobell, D., Ermon, S., &amp; Burke, M. (2020). Using publicly available satellite imagery and deep learning to understand economic well-being in Africa. <em>Nature Communications</em>. — cross-country generalization of satellite-based poverty models, directly relevant to the external-validation section above.</li>
+<li>Adapted in part from Joshua Blumenstock’s <em>INFO 251: Applied Machine Learning</em> course materials (UC Berkeley), lecture “Intro to Machine Learning.”</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Center-for-Effective-Global-Action-CEGA\.github\.io\/cega-unu-wider-ai-ml-workshop\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/blob/main/modules/m1-intro-to-ml/m1-intro-to-ml.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
