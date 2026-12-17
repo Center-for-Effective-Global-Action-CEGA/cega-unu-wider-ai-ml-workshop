@@ -11,6 +11,9 @@ __pycache__/
 .ipynb_checkpoints/
 *.pyc
 
+# M5 flagship project: downloaded World Bank replication package (~500MB)
+modules/m5-flagship-poverty-nigeria/data_cache/
+
 # OS
 .DS_Store
 Thumbs.db

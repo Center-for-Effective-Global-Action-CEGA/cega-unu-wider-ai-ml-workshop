@@ -5,20 +5,29 @@ description: "Day 2 (intro) and Day 3 (project work) · Day 2: 4:00 – 5:00 PM;
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m5-flagship-poverty-nigeria/m5-flagship-poverty-nigeria.ipynb)
 
-The joint analytical exercise: context, potential tools, and brainstorming on Day 2, followed by dedicated project work on Day 3.
-
-::: {.callout-note}
-Draft page. Learning objectives, background, and data are still to be added.
-:::
+The joint analytical exercise: context, potential tools, and brainstorming on Day 2, followed by dedicated project work on Day 3. This module ties together everything from M1–M4 (classifiers, regression trees/ensembles, penalized regression, GeoAI embeddings) into one applied pipeline: estimating poverty from satellite and other "big data" sources, following [Marty & Duhaut (2023), *Global poverty estimation using private and public sector big data sources*, Scientific Reports](https://doi.org/10.1038/s41598-023-49564-6).
 
 ## Learning objectives
 
-- TODO
+- Pull real, public "big data" covariates (nighttime lights, OpenStreetMap, MOSAIKS, WDI, Facebook Marketing reach, land cover) and build a modeling dataset from them, checking each merge with a plot before moving on.
+- Train and compare, one at a time, every model family covered in M1–M4 (k-NN, SVM, Ridge/LASSO, Random Forest, XGBoost/LightGBM) on the same real survey data, visualizing each model's own fit along the way.
+- Bring every model's results together into one comparison and pick a winner by cross-validated R².
+- Extrapolate the winning model over space and across years to produce an actual spatially (and temporally) continuous dataset — this module's concrete data product.
 
 ## Background
 
-TODO
+Following [Marty & Duhaut (2023), *Global poverty estimation using private and public sector big data sources*, Scientific Reports](https://doi.org/10.1038/s41598-023-49564-6), which trains models on 63,854 survey cluster locations across 59 countries to estimate household wealth from satellite imagery, Facebook Marketing data, and OpenStreetMap, the notebook ports that pipeline to Python and runs it in five stages:
+
+1. **Download everything first.** Every raw file the rest of the notebook needs — the WB reproducibility package, harmonized nighttime-lights rasters, MOSAIKS coordinates, WDI, Facebook country MAU, Globcover, Nigeria's own DHS 2018 files, and a Nigeria OSM extract — is pulled down before anything is merged or modeled.
+2. **Build and check the modeling datasets.** Two datasets get built this way: the public LSMS panel (Benin, Burkina Faso, Côte d'Ivoire, Ethiopia, Malawi, Togo), which already ships with rich per-cluster features from the paper's own pipeline, and Nigeria's own DHS 2018 clusters, which only support two features (nighttime lights + OSM point density) since the richer per-cluster raw extracts aren't in the public package. Every merge is followed by a basic plot checking that it did what it should.
+3. **Run every model, one at a time.** The paper's model-fitting logic (`grab_x_features()` / `run_model()`) is ported to `scikit-learn`/`xgboost`/`lightgbm`. A leave-one-country-out comparison runs all seven models at once on the rich LSMS panel; Nigeria's thinner two-feature dataset is small enough that each model gets its own subsection, each one explicitly recalling the earlier module that taught it, with its own 2D response-surface plot.
+4. **All together: insights.** Every Nigeria model's result lands in one comparison chart, and a winner is picked by cross-validated R².
+5. **Extrapolate.** Because both of Nigeria's features can be computed anywhere in the country, the winning model gets refit on all the survey data and applied to a full country-wide grid, for each year nighttime lights are available — producing a genuinely continuous, multi-year wealth-index map as the module's data product.
+
+The per-survey-cluster raw extraction files the original R pipeline also used for other countries (OSM, VIIRS, CNN features, etc., at the cluster level) aren't in the public package for Nigeria — only the already-merged LSMS file has them — so those can't be rebuilt from public data alone; the notebook is upfront about this where it matters. That gap, and what the extrapolation step leaves out (more raw layers, validation against an independent benchmark, a longer time series), is the jumping-off point for Day 3 project work.
 
 ## Data and tools
 
-TODO
+The notebook is self-contained: its first code cells download the public World Bank reproducibility package (~365MB, cached locally after the first run) and everything else runs from there — no R installation, Dropbox access, or Google Earth Engine account required.
+
+Beyond the packages used in earlier modules (`numpy`, `pandas`, `scikit-learn`, `xgboost`, `lightgbm`), this module also needs `geopandas`, `rasterio`, `pyreadr`, and `requests`. Colab doesn't preinstall the last three, so the notebook installs them itself in its first code cell; running locally, they're listed in this repo's `requirements.txt`.
