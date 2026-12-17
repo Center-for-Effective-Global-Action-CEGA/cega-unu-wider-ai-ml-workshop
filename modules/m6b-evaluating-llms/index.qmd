@@ -1,6 +1,7 @@
 ---
 title: "M6 — Evaluating LLMs and LLM-Based Interventions"
 description: "Day 3 · 4:00 – 5:00 PM"
+draft: true
 ---
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m6b-evaluating-llms/m6b-evaluating-llms.ipynb)

@@ -1,6 +1,15 @@
 project:
   type: website
   output-dir: _site
+  # Modules still under construction: excluded from the published site entirely
+  # (not just hidden from navigation) until marked ready. Mirrors the `draft: true`
+  # set on each excluded module's index.qmd.
+  render:
+    - "index.qmd"
+    - "modules/m1-intro-to-ml/**"
+    - "modules/m2a-knn/**"
+    - "modules/m2b-svm/**"
+    - "modules/m3a-trees-random-forests/**"
 
 website:
   title: "AI & Machine Learning for Economics Research"
@@ -43,36 +52,9 @@ website:
             href: modules/m3a-trees-random-forests/index.qmd
           - text: "Regression Trees and Random Forests (notebook)"
             href: modules/m3a-trees-random-forests/m3a-trees-random-forests.ipynb
-          - text: "Penalized Regression: Ridge and LASSO"
-            href: modules/m3b-ridge-lasso/index.qmd
-          - text: "Penalized Regression: Ridge and LASSO (notebook)"
-            href: modules/m3b-ridge-lasso/m3b-ridge-lasso.ipynb
-          - text: "Ensemble Models: XGBoost & LightGBM"
-            href: modules/m3c-xgboost-lightgbm/index.qmd
-          - text: "Ensemble Models: XGBoost & LightGBM (notebook)"
-            href: modules/m3c-xgboost-lightgbm/m3c-xgboost-lightgbm.ipynb
-      - section: "M4 · GeoAI"
-        contents:
-          - text: "GeoAI: Earth Embeddings"
-            href: modules/m4-geoai-earth-embeddings/index.qmd
-          - text: "GeoAI: Earth Embeddings (notebook)"
-            href: modules/m4-geoai-earth-embeddings/m4-geoai-earth-embeddings.ipynb
-      - section: "M5 · Flagship Project"
-        contents:
-          - text: "Flagship Project: Predicting Poverty in Nigeria"
-            href: modules/m5-flagship-poverty-nigeria/index.qmd
-          - text: "Flagship Project: Predicting Poverty in Nigeria (notebook)"
-            href: modules/m5-flagship-poverty-nigeria/m5-flagship-poverty-nigeria.ipynb
-      - section: "M6 · AI/Gen AI Tools"
-        contents:
-          - text: "AI/Gen AI Tools: Developing Local LLM Tools"
-            href: modules/m6a-local-llm-tools/index.qmd
-          - text: "AI/Gen AI Tools: Developing Local LLM Tools (notebook)"
-            href: modules/m6a-local-llm-tools/m6a-local-llm-tools.ipynb
-          - text: "Evaluating LLMs and LLM-Based Interventions"
-            href: modules/m6b-evaluating-llms/index.qmd
-          - text: "Evaluating LLMs and LLM-Based Interventions (notebook)"
-            href: modules/m6b-evaluating-llms/m6b-evaluating-llms.ipynb
+      # M3b, M3c, M4, M5, M6a, M6b: still under construction -- excluded from the
+      # site build (see project.render in this file) until marked ready, at which
+      # point their sidebar entries go back here.
 
 execute:
   freeze: auto

@@ -1,6 +1,7 @@
 ---
 title: "M5 — Flagship Project: Predicting Poverty in Nigeria"
 description: "Day 2 (intro) and Day 3 (project work) · Day 2: 4:00 – 5:00 PM; Day 3: 1:00 – 2:20 PM"
+draft: true
 ---
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/{{< var github_repo >}}/blob/main/modules/m5-flagship-poverty-nigeria/m5-flagship-poverty-nigeria.ipynb)

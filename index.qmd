@@ -15,6 +15,11 @@ for evaluating these models and the interventions they enable.
 
 Each session below links to a page with an **Open in Colab** button for its notebook.
 
+::: {.callout-note}
+**This site is under construction.** Sessions below that link to a page are ready to
+preview; sessions shown in plain text are still being built and will go live as
+they're finished.
+:::
 
 ## Day 1: Fundamentals & Classification Models
 
@@ -33,17 +38,17 @@ Each session below links to a page with an **Open in Colab** button for its note
 | Time | Session |
 |---|---|
 | 1:00 – 1:20 PM | Warm-up activity, review of Day 1, and session overview |
-| 1:20 – 2:00 PM | [M3 — Penalized Regression: Ridge and LASSO](modules/m3b-ridge-lasso/index.qmd) |
-| 2:00 – 2:40 PM | [M3 — Ensemble Models: XGBoost & LightGBM](modules/m3c-xgboost-lightgbm/index.qmd) |
+| 1:20 – 2:00 PM | **M3 — Penalized Regression: Ridge and LASSO** *(under construction)* |
+| 2:00 – 2:40 PM | **M3 — Ensemble Models: XGBoost & LightGBM** *(under construction)* |
 | 2:40 – 3:20 PM | Break |
-| 3:20 – 4:00 PM | [M4 — GeoAI: Earth Embeddings](modules/m4-geoai-earth-embeddings/index.qmd) |
-| 4:00 – 5:00 PM | [M5 — Flagship Project: Predicting Poverty in Nigeria](modules/m5-flagship-poverty-nigeria/index.qmd) |
+| 3:20 – 4:00 PM | **M4 — GeoAI: Earth Embeddings** *(under construction)* |
+| 4:00 – 5:00 PM | **M5 — Flagship Project: Predicting Poverty in Nigeria** *(under construction)* |
 
 ## Day 3: Applied Projects & Generative AI
 
 | Time | Session |
 |---|---|
-| 1:00 – 2:20 PM | [M5 — Flagship Project: Predicting Poverty in Nigeria](modules/m5-flagship-poverty-nigeria/index.qmd) |
+| 1:00 – 2:20 PM | **M5 — Flagship Project: Predicting Poverty in Nigeria** *(under construction)* |
 | 2:20 – 3:00 PM | Break |
-| 3:00 – 4:00 PM | [M6 — AI/Gen AI Tools: Developing Local LLM Tools](modules/m6a-local-llm-tools/index.qmd) |
-| 4:00 – 5:00 PM | [M6 — Evaluating LLMs and LLM-Based Interventions](modules/m6b-evaluating-llms/index.qmd) |
+| 3:00 – 4:00 PM | **M6 — AI/Gen AI Tools: Developing Local LLM Tools** *(under construction)* |
+| 4:00 – 5:00 PM | **M6 — Evaluating LLMs and LLM-Based Interventions** *(under construction)* |
