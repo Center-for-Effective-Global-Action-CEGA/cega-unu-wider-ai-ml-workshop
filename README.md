@@ -35,6 +35,27 @@ Without `uv`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.tx
 Then select the `.venv` interpreter in your editor. Notebooks that need extra packages
 will list them in `requirements.txt`.
 
+## Datasets
+
+Datasets too sensitive or too large for the public GitHub repo are hosted on Google Drive instead, under
+`My Drive/unu-wider-workshop-datasets/` (owner: mhzahid@berkeley.edu), with link-sharing set to
+"Anyone with the link: Viewer". Note this is a personal My Drive folder, not the CEGA Shared Drive —
+Shared Drive folders can't be set to public link-sharing under the current CEGA Google Workspace policy.
+
+Notebooks fetch these files at runtime with `gdown`, by file ID, e.g.:
+
+```python
+%pip install -q gdown
+import gdown
+
+gdown.download(id="<file id from the share link>", output="ng_2018_households.csv", quiet=True)
+households = pd.read_csv("ng_2018_households.csv")
+```
+
+To add a new dataset: drop the file in the Drive folder, right-click it → Share → set to
+"Anyone with the link," copy the link, and pull the file ID out of it
+(`https://drive.google.com/file/d/<FILE_ID>/view`). Use that ID in the notebook as shown above.
+
 ## Local preview
 
 ```bash
