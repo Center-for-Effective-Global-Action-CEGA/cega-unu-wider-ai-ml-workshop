@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -73,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-629c56ba100745318e9dcb35146191d0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ba607cfecd353f746fd7cd6096686cd7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -144,19 +145,18 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">AI &amp; Machine Learning for Economics Research</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -176,15 +176,16 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m2a-knn/index.html">M2 · Classifier Models</a></li><li class="breadcrumb-item"><a href="../../modules/m2a-knn/m2a-knn.html">Classifier Models: k-Nearest Neighbors (notebook)</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m2a-knn/index.html">M2 · Classifier Models</a></li><li class="breadcrumb-item"><a href="../../modules/m2a-knn/m2a-knn.html">Classifier Models: k-Nearest Neighbors (notebook)</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -195,7 +196,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
         <div id="quarto-search" class="" title="Search"></div>
@@ -211,13 +212,10 @@ window.Quarto = {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">M1 · Why AI/ML for Policy?</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">M1 · Why AI/ML for Policy?</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../modules/m1-intro-to-ml/index.html" class="sidebar-item-text sidebar-link">
@@ -234,13 +232,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">M2 · Classifier Models</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">M2 · Classifier Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../modules/m2a-knn/index.html" class="sidebar-item-text sidebar-link">
@@ -269,13 +264,10 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">M3 · Regression and Ensemble Models</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">M3 · Regression and Ensemble Models</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../modules/m3a-trees-random-forests/index.html" class="sidebar-item-text sidebar-link">
@@ -296,7 +288,7 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -309,7 +301,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link" data-scroll-target="#preparing-the-data">Preparing the data</a></li>
   </ul></li>
-  <li><a href="#real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-repo-ships-a-derived-non-identifying-extract-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." id="toc-real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-repo-ships-a-derived-non-identifying-extract-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." class="nav-link" data-scroll-target="#real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-repo-ships-a-derived-non-identifying-extract-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model.">Real data: Nigeria’s 2018 Demographic and Health SurveyEvery module up to this point used a synthetic household survey, invented for teaching. From here on, it’s real: the 2018 Nigeria Demographic and Health Survey (DHS) — the same program-collected, nationally representative survey behind the Nigeria flagship project in M5. DHS microdata normally can’t be redistributed without each user registering their own access (M5’s own data section says exactly this), but the workshop organizers hold an agreement with the DHS Program covering broader use for this course. So instead of asking every participant to register, this repo ships a derived, non-identifying extract: no household ID, no cluster ID, no location, no names — just the same kind of household-level variables used throughout the workshop so far, built from the real survey’s Household and Person Recode files. The script that built it (<code>modules/_data/dhs/build_household_extract.py</code>) is in the repo if you want to see exactly how.Two things are different from the synthetic version, worth knowing before you fit anything:1. <strong>The outcome changed.</strong> DHS has no income or consumption module — only an asset-based wealth index. <code>poor</code> here means “in the bottom two of DHS’s own wealth quintiles” (<code>hv270</code>); a continuous <code>wealth_index</code> (<code>hv271</code>, standardized) is also in the data if you want a regression target later instead of a classification one.2. <strong>A genuine methodological wrinkle, not a bug.</strong> DHS’s wealth index is itself built — by PCA — from several of the same variables used as features below (electricity, roof material, asset ownership). Part of what looks like “predicting poverty” here is really the model partially re-deriving the index that <em>defines</em> poverty in this dataset. That doesn’t make the problem trivial — a plain random forest gets about 87% accuracy against a 63% base rate on this exact task, which is real signal, not a tautology — but it’s worth remembering whenever you read an accuracy number below: some of it is the dataset, not the model.</a></li>
+  <li><a href="#real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-workshop-hosts-a-derived-non-identifying-extract-fetched-from-drive-in-the-next-cell-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." id="toc-real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-workshop-hosts-a-derived-non-identifying-extract-fetched-from-drive-in-the-next-cell-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." class="nav-link" data-scroll-target="#real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-workshop-hosts-a-derived-non-identifying-extract-fetched-from-drive-in-the-next-cell-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model.">Real data: Nigeria’s 2018 Demographic and Health SurveyEvery module up to this point used a synthetic household survey, invented for teaching. From here on, it’s real: the 2018 Nigeria Demographic and Health Survey (DHS) — the same program-collected, nationally representative survey behind the Nigeria flagship project in M5. DHS microdata normally can’t be redistributed without each user registering their own access (M5’s own data section says exactly this), but the workshop organizers hold an agreement with the DHS Program covering broader use for this course. So instead of asking every participant to register, this workshop hosts a derived, non-identifying extract (fetched from Drive in the next cell): no household ID, no cluster ID, no location, no names — just the same kind of household-level variables used throughout the workshop so far, built from the real survey’s Household and Person Recode files. The script that built it (<code>modules/_data/dhs/build_household_extract.py</code>) is in the repo if you want to see exactly how.Two things are different from the synthetic version, worth knowing before you fit anything:1. <strong>The outcome changed.</strong> DHS has no income or consumption module — only an asset-based wealth index. <code>poor</code> here means “in the bottom two of DHS’s own wealth quintiles” (<code>hv270</code>); a continuous <code>wealth_index</code> (<code>hv271</code>, standardized) is also in the data if you want a regression target later instead of a classification one.2. <strong>A genuine methodological wrinkle, not a bug.</strong> DHS’s wealth index is itself built — by PCA — from several of the same variables used as features below (electricity, roof material, asset ownership). Part of what looks like “predicting poverty” here is really the model partially re-deriving the index that <em>defines</em> poverty in this dataset. That doesn’t make the problem trivial — a plain random forest gets about 87% accuracy against a 63% base rate on this exact task, which is real signal, not a tautology — but it’s worth remembering whenever you read an accuracy number below: some of it is the dataset, not the model.</a></li>
   <li><a href="#always-look-at-your-data-first" id="toc-always-look-at-your-data-first" class="nav-link" data-scroll-target="#always-look-at-your-data-first">Always look at your data first</a>
   <ul class="collapse">
   <li><a href="#alright-now-let-us-proceed-with-executing-our-k-nn-model" id="toc-alright-now-let-us-proceed-with-executing-our-k-nn-model" class="nav-link" data-scroll-target="#alright-now-let-us-proceed-with-executing-our-k-nn-model">Alright now let us proceed with executing our k-NN model</a></li>
@@ -342,9 +334,9 @@ window.Quarto = {
 <div class="toc-actions"><ul><li><a href="https://github.dev/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/blob/main/modules/m2a-knn/m2a-knn.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Center-for-Effective-Global-Action-CEGA/cega-unu-wider-ai-ml-workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m2a-knn/index.html">M2 · Classifier Models</a></li><li class="breadcrumb-item"><a href="../../modules/m2a-knn/m2a-knn.html">Classifier Models: k-Nearest Neighbors (notebook)</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../modules/m2a-knn/index.html">M2 · Classifier Models</a></li><li class="breadcrumb-item"><a href="../../modules/m2a-knn/m2a-knn.html">Classifier Models: k-Nearest Neighbors (notebook)</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">M2 — Classifier Models: k-Nearest Neighbors</h1>
 </div>
@@ -452,10 +444,10 @@ f(x_{j}) = \frac{1}{K} \sum_{j=1}^{K}{f(x_{i})}
 <p>One rule governs all of these: whatever you compute to do this preparation — a feature’s mean and standard deviation, which categories exist, which features even get selected — has to be computed using the <em>training</em> data only, then applied unchanged to the validation and test data. Compute any of it using the full dataset, test included, and you’ve let information from the data you’re supposed to be predicting leak into the procedure that builds the model, producing performance numbers that look good on paper and vanish the moment the model meets genuinely new data.</p>
 </section>
 </section>
-<section id="real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-repo-ships-a-derived-non-identifying-extract-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." class="level2">
-<h2 class="anchored" data-anchor-id="real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-repo-ships-a-derived-non-identifying-extract-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model.">Real data: Nigeria’s 2018 Demographic and Health SurveyEvery module up to this point used a synthetic household survey, invented for teaching. From here on, it’s real: the 2018 Nigeria Demographic and Health Survey (DHS) — the same program-collected, nationally representative survey behind the Nigeria flagship project in M5. DHS microdata normally can’t be redistributed without each user registering their own access (M5’s own data section says exactly this), but the workshop organizers hold an agreement with the DHS Program covering broader use for this course. So instead of asking every participant to register, this repo ships a derived, non-identifying extract: no household ID, no cluster ID, no location, no names — just the same kind of household-level variables used throughout the workshop so far, built from the real survey’s Household and Person Recode files. The script that built it (<code>modules/_data/dhs/build_household_extract.py</code>) is in the repo if you want to see exactly how.Two things are different from the synthetic version, worth knowing before you fit anything:1. <strong>The outcome changed.</strong> DHS has no income or consumption module — only an asset-based wealth index. <code>poor</code> here means “in the bottom two of DHS’s own wealth quintiles” (<code>hv270</code>); a continuous <code>wealth_index</code> (<code>hv271</code>, standardized) is also in the data if you want a regression target later instead of a classification one.2. <strong>A genuine methodological wrinkle, not a bug.</strong> DHS’s wealth index is itself built — by PCA — from several of the same variables used as features below (electricity, roof material, asset ownership). Part of what looks like “predicting poverty” here is really the model partially re-deriving the index that <em>defines</em> poverty in this dataset. That doesn’t make the problem trivial — a plain random forest gets about 87% accuracy against a 63% base rate on this exact task, which is real signal, not a tautology — but it’s worth remembering whenever you read an accuracy number below: some of it is the dataset, not the model.</h2>
+<section id="real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-workshop-hosts-a-derived-non-identifying-extract-fetched-from-drive-in-the-next-cell-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model." class="level2">
+<h2 class="anchored" data-anchor-id="real-data-nigerias-2018-demographic-and-health-surveyevery-module-up-to-this-point-used-a-synthetic-household-survey-invented-for-teaching.-from-here-on-its-real-the-2018-nigeria-demographic-and-health-survey-dhs-the-same-program-collected-nationally-representative-survey-behind-the-nigeria-flagship-project-in-m5.-dhs-microdata-normally-cant-be-redistributed-without-each-user-registering-their-own-access-m5s-own-data-section-says-exactly-this-but-the-workshop-organizers-hold-an-agreement-with-the-dhs-program-covering-broader-use-for-this-course.-so-instead-of-asking-every-participant-to-register-this-workshop-hosts-a-derived-non-identifying-extract-fetched-from-drive-in-the-next-cell-no-household-id-no-cluster-id-no-location-no-names-just-the-same-kind-of-household-level-variables-used-throughout-the-workshop-so-far-built-from-the-real-surveys-household-and-person-recode-files.-the-script-that-built-it-modules_datadhsbuild_household_extract.py-is-in-the-repo-if-you-want-to-see-exactly-how.two-things-are-different-from-the-synthetic-version-worth-knowing-before-you-fit-anything1.-the-outcome-changed.-dhs-has-no-income-or-consumption-module-only-an-asset-based-wealth-index.-poor-here-means-in-the-bottom-two-of-dhss-own-wealth-quintiles-hv270-a-continuous-wealth_index-hv271-standardized-is-also-in-the-data-if-you-want-a-regression-target-later-instead-of-a-classification-one.2.-a-genuine-methodological-wrinkle-not-a-bug.-dhss-wealth-index-is-itself-built-by-pca-from-several-of-the-same-variables-used-as-features-below-electricity-roof-material-asset-ownership.-part-of-what-looks-like-predicting-poverty-here-is-really-the-model-partially-re-deriving-the-index-that-defines-poverty-in-this-dataset.-that-doesnt-make-the-problem-trivial-a-plain-random-forest-gets-about-87-accuracy-against-a-63-base-rate-on-this-exact-task-which-is-real-signal-not-a-tautology-but-its-worth-remembering-whenever-you-read-an-accuracy-number-below-some-of-it-is-the-dataset-not-the-model.">Real data: Nigeria’s 2018 Demographic and Health SurveyEvery module up to this point used a synthetic household survey, invented for teaching. From here on, it’s real: the 2018 Nigeria Demographic and Health Survey (DHS) — the same program-collected, nationally representative survey behind the Nigeria flagship project in M5. DHS microdata normally can’t be redistributed without each user registering their own access (M5’s own data section says exactly this), but the workshop organizers hold an agreement with the DHS Program covering broader use for this course. So instead of asking every participant to register, this workshop hosts a derived, non-identifying extract (fetched from Drive in the next cell): no household ID, no cluster ID, no location, no names — just the same kind of household-level variables used throughout the workshop so far, built from the real survey’s Household and Person Recode files. The script that built it (<code>modules/_data/dhs/build_household_extract.py</code>) is in the repo if you want to see exactly how.Two things are different from the synthetic version, worth knowing before you fit anything:1. <strong>The outcome changed.</strong> DHS has no income or consumption module — only an asset-based wealth index. <code>poor</code> here means “in the bottom two of DHS’s own wealth quintiles” (<code>hv270</code>); a continuous <code>wealth_index</code> (<code>hv271</code>, standardized) is also in the data if you want a regression target later instead of a classification one.2. <strong>A genuine methodological wrinkle, not a bug.</strong> DHS’s wealth index is itself built — by PCA — from several of the same variables used as features below (electricity, roof material, asset ownership). Part of what looks like “predicting poverty” here is really the model partially re-deriving the index that <em>defines</em> poverty in this dataset. That doesn’t make the problem trivial — a plain random forest gets about 87% accuracy against a 63% base rate on this exact task, which is real signal, not a tautology — but it’s worth remembering whenever you read an accuracy number below: some of it is the dataset, not the model.</h2>
 <div id="cell-9" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Real data: Nigeria DHS 2018, household level (derived, non-identifying extract --# see modules/_data/dhs/build_household_extract.py for how it was built from the raw survey)DHS_URL = (    "https://raw.githubusercontent.com/Center-for-Effective-Global-Action-CEGA/"    "cega-unu-wider-ai-ml-workshop/main/modules/_data/dhs/ng_2018_households.csv")households = pd.read_csv(DHS_URL)households.head()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Real data: Nigeria DHS 2018, household level (derived, non-identifying extract --# see modules/_data/dhs/build_household_extract.py for how it was built from the raw survey)# Hosted on Google Drive (CEGA UNU-WIDER workshop datasets folder) so Colab can read it directly%pip install -q gdownimport gdownDHS_FILE_ID = "1l6zPTrfKm0_VpqmNz5Uhksp95MNyu06A"DHS_PATH = "ng_2018_households.csv"gdown.download(id=DHS_FILE_ID, output=DHS_PATH, quiet=True)households = pd.read_csv(DHS_PATH)households.head()</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="always-look-at-your-data-first" class="level2">
@@ -1313,7 +1305,8 @@ Test ROC-AUC    : 0.888</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1322,8 +1315,69 @@ Test ROC-AUC    : 0.888</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1337,6 +1391,7 @@ Test ROC-AUC    : 0.888</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1499,44 +1554,54 @@ Test ROC-AUC    : 0.888</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1634,6 +1699,9 @@ Test ROC-AUC    : 0.888</code></pre>
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
