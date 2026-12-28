@@ -332,48 +332,28 @@
     "href": "modules/m1-intro-to-ml/index.html",
     "title": "M1 — Why AI/ML for Policy?",
     "section": "",
-    "text": "Open In Colab\nWhy AI/ML for policy? What is ML? Distinguishing ML from causal inference and traditional statistics; the main elements of ML (representation, evaluation, optimization).",
-    "crumbs": [
-      "Home",
-      "M1 · Why AI/ML for Policy?",
-      "Why AI/ML for Policy?"
-    ]
+    "text": "Open In Colab\nWhy AI/ML for policy? What is ML? Distinguishing ML from causal inference and traditional statistics; the main elements of ML (representation, evaluation, optimization)."
   },
   {
     "objectID": "modules/m1-intro-to-ml/index.html#learning-objectives",
     "href": "modules/m1-intro-to-ml/index.html#learning-objectives",
     "title": "M1 — Why AI/ML for Policy?",
     "section": "Learning objectives",
-    "text": "Learning objectives\n\nTODO",
-    "crumbs": [
-      "Home",
-      "M1 · Why AI/ML for Policy?",
-      "Why AI/ML for Policy?"
-    ]
+    "text": "Learning objectives\n\nTODO"
   },
   {
     "objectID": "modules/m1-intro-to-ml/index.html#background",
     "href": "modules/m1-intro-to-ml/index.html#background",
     "title": "M1 — Why AI/ML for Policy?",
     "section": "Background",
-    "text": "Background\nTODO",
-    "crumbs": [
-      "Home",
-      "M1 · Why AI/ML for Policy?",
-      "Why AI/ML for Policy?"
-    ]
+    "text": "Background\nTODO"
   },
   {
     "objectID": "modules/m1-intro-to-ml/index.html#data-and-tools",
     "href": "modules/m1-intro-to-ml/index.html#data-and-tools",
     "title": "M1 — Why AI/ML for Policy?",
     "section": "Data and tools",
-    "text": "Data and tools\nTODO",
-    "crumbs": [
-      "Home",
-      "M1 · Why AI/ML for Policy?",
-      "Why AI/ML for Policy?"
-    ]
+    "text": "Data and tools\nTODO"
   },
   {
     "objectID": "modules/m2a-knn/m2a-knn.html",
