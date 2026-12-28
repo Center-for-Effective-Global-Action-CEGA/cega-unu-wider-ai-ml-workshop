@@ -33,7 +33,7 @@ website:
       - section: "M1 · Why AI/ML for Policy?"
         contents:
           - text: "Why AI/ML for Policy?"
-            href: modules/module-01.ipynb
+            href: modules/m1-intro-to-ml/index.qmd
           - text: "Why AI/ML for Policy? (notebook)"
             href: modules/m1-intro-to-ml/m1-intro-to-ml.ipynb
       - section: "M2 · Classifier Models"
@@ -64,5 +64,6 @@ format:
     theme: cosmo
     toc: true
     toc-depth: 3
-    code-fold: false
+    code-fold: true
+    code-summary: "Show code"
     code-tools: true
