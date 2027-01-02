@@ -11,20 +11,23 @@ format) and run this file; everything downstream only ever sees the CSV output,
 which carries no household ID, cluster ID, or geographic coordinate of any kind.
 
 Variable codes below were verified directly against the .dta files' own embedded
-value labels (via pyreadstat), not guessed from a codebook, for Nigeria's 2018
-standard DHS-7 recode. The DHS recode system keeps these codes consistent across
-almost every country/phase, so the same mapping should carry over directly to
-most other DHS-7 countries -- spot-check a new country's value labels the same
-way before trusting it blindly.
+value labels (via pyreadstat), not guessed from a codebook. hv206-hv212 (binary
+asset ownership), hv101/hv108 (PR head-of-household/education), hv270/hv271
+(wealth quintile/index), and the leading-digit grouping of hv205/hv215
+(toilet/roof) all check out identically across Nigeria's 2018 DHS-7 recode and
+Ghana's 2022 DHS-8 recode. hv226 (cooking fuel) does NOT: DHS-8 inserted "solar
+energy" as its own code and renumbered everything after it, shifting charcoal
+from 7->10 and wood from 8->11, so FUEL_GROUPS below is Ghana-specific --
+spot-check a new country's value labels the same way before trusting it blindly.
 """
 import pandas as pd
 import pyreadstat
 
 # Point these at your own registered DHS download before running.
-COUNTRY = "ng"
-YEAR = 2018
-RAW_HR = "/Users/mustafazahid/Downloads/NG_2018_DHS_11052026_1714_244513/NGHR7BDT/NGHR7BFL.DTA"
-RAW_PR = "/Users/mustafazahid/Downloads/NG_2018_DHS_11052026_1714_244513/NGPR7BDT/NGPR7BFL.DTA"
+COUNTRY = "gh"
+YEAR = 2022
+RAW_HR = "/Users/mustafazahid/Downloads/GH_2022_DHS_12292026_1656_244513/GHHR8CDT/GHHR8CFL.DTA"
+RAW_PR = "/Users/mustafazahid/Downloads/GH_2022_DHS_12292026_1656_244513/GHPR8CDT/GHPR8CFL.DTA"
 
 HR_COLS = ["hv001", "hv002", "hv009", "hv025", "hv205", "hv206", "hv207", "hv208",
            "hv209", "hv210", "hv211", "hv212", "hv215", "hv226", "hv270", "hv271"]
@@ -35,15 +38,18 @@ PR_COLS = ["hv001", "hv002", "hv101", "hv108"]
 # inventing a new grouping.
 ROOF_GROUPS = {1: "natural", 2: "rudimentary", 3: "finished"}
 TOILET_GROUPS = {1: "flush", 2: "pit_latrine", 3: "no_facility", 4: "other"}
-# hv226 type of cooking fuel: 1-4 electricity/lpg/natural gas/biogas -> "gas" (clean
-# fuels), 7 charcoal, 8 wood -> "firewood", everything else (kerosene, coal, straw,
-# dung, none, other) -> "other".
+# hv226 type of cooking fuel, Ghana 2022 (DHS-8) codes: 1 electricity, 2 solar
+# energy, 3 LPG, 4 piped natural gas, 5 biogas -> "gas" (clean fuels); 10
+# charcoal -> "charcoal"; 11 wood -> "firewood"; everything else (alcohol,
+# gasoline/diesel, kerosene, coal, straw, crop residue, dung, processed
+# biomass, garbage, sawdust, none, other) -> "other".
 FUEL_GROUPS = {
-    1: "gas", 2: "gas", 3: "gas", 4: "gas",
-    5: "other", 6: "other",
-    7: "charcoal",
-    8: "firewood",
-    9: "other", 10: "other", 11: "other", 95: "other", 96: "other",
+    1: "gas", 2: "gas", 3: "gas", 4: "gas", 5: "gas",
+    6: "other", 7: "other", 8: "other", 9: "other",
+    10: "charcoal",
+    11: "firewood",
+    12: "other", 13: "other", 14: "other", 15: "other", 16: "other", 17: "other",
+    95: "other", 96: "other",
 }
 
 

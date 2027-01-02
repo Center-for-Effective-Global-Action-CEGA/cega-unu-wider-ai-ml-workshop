@@ -48,8 +48,8 @@ Notebooks fetch these files at runtime with `gdown`, by file ID, e.g.:
 %pip install -q gdown
 import gdown
 
-gdown.download(id="<file id from the share link>", output="ng_2018_households.csv", quiet=True)
-households = pd.read_csv("ng_2018_households.csv")
+gdown.download(id="<file id from the share link>", output="gh_2022_households.csv", quiet=True)
+households = pd.read_csv("gh_2022_households.csv")
 ```
 
 To add a new dataset: drop the file in the Drive folder, right-click it → Share → set to
