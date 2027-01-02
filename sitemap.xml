@@ -1,39 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m3a-trees-random-forests/index.html</loc>
-    <lastmod>2026-12-29T00:07:18.258Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2b-svm/index.html</loc>
-    <lastmod>2026-12-29T00:07:18.247Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2a-knn/index.html</loc>
-    <lastmod>2026-12-29T00:07:18.247Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m1-intro-to-ml/m1-intro-to-ml.html</loc>
-    <lastmod>2026-12-29T00:07:18.245Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/index.html</loc>
-    <lastmod>2026-12-29T00:07:18.231Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m1-intro-to-ml/index.html</loc>
-    <lastmod>2026-12-29T00:07:18.240Z</lastmod>
-  </url>
-  <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2a-knn/m2a-knn.html</loc>
-    <lastmod>2026-12-29T00:07:18.247Z</lastmod>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m3a-trees-random-forests/m3a-trees-random-forests.html</loc>
+    <lastmod>2027-01-02T00:50:13.683Z</lastmod>
   </url>
   <url>
     <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2b-svm/m2b-svm.html</loc>
-    <lastmod>2026-12-29T00:07:18.256Z</lastmod>
+    <lastmod>2027-01-02T00:50:13.673Z</lastmod>
   </url>
   <url>
-    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m3a-trees-random-forests/m3a-trees-random-forests.html</loc>
-    <lastmod>2026-12-29T00:07:18.266Z</lastmod>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2a-knn/m2a-knn.html</loc>
+    <lastmod>2027-01-02T00:50:13.664Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m1-intro-to-ml/index.html</loc>
+    <lastmod>2027-01-02T00:50:13.656Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/index.html</loc>
+    <lastmod>2027-01-02T00:50:13.653Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m1-intro-to-ml/m1-intro-to-ml.html</loc>
+    <lastmod>2027-01-02T00:50:13.662Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2a-knn/index.html</loc>
+    <lastmod>2027-01-02T00:50:13.663Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m2b-svm/index.html</loc>
+    <lastmod>2027-01-02T00:50:13.664Z</lastmod>
+  </url>
+  <url>
+    <loc>https://Center-for-Effective-Global-Action-CEGA.github.io/cega-unu-wider-ai-ml-workshop/modules/m3a-trees-random-forests/index.html</loc>
+    <lastmod>2027-01-02T00:50:13.675Z</lastmod>
   </url>
 </urlset>
