@@ -292,11 +292,7 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#k-nn" id="toc-k-nn" class="nav-link active" data-scroll-target="#k-nn">k-NN</a>
-  <ul class="collapse">
-  <li><a href="#distance-algorithms" id="toc-distance-algorithms" class="nav-link" data-scroll-target="#distance-algorithms">Distance Algorithms</a></li>
-  <li><a href="#decision-boundaries" id="toc-decision-boundaries" class="nav-link" data-scroll-target="#decision-boundaries">Decision Boundaries</a></li>
-  </ul></li>
+  <li><a href="#distance-algorithms" id="toc-distance-algorithms" class="nav-link active" data-scroll-target="#distance-algorithms">Distance Algorithms</a></li>
   <li><a href="#executing-an-ml-workflow" id="toc-executing-an-ml-workflow" class="nav-link" data-scroll-target="#executing-an-ml-workflow">Executing an ML workflow</a>
   <ul class="collapse">
   <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link" data-scroll-target="#preparing-the-data">Preparing the data</a></li>
@@ -358,20 +354,14 @@ window.Quarto = {
 <p><strong>AI &amp; Machine Learning for Economics Research</strong> · CEGA–UNU-WIDER workshop · Day 1, 2:00 – 2:40 PM</p>
 <p>Classifier models: k-nearest neighbors (k-NN).</p>
 <p>As we covered in the previous module, Prediction in ML can be redcued to mapping inputs (features) into outputs (outcomes or Y). As such, you can think of inputs or features as dimensions in space and thus we can apply gemoetric operations on the data. For example, if we have a list of student’s features and we want to predict if Sean will pass the class, we can look for a student that is the most simillar to Sean (say Cullen) and see if Cullen passed the class and then we can guess that Sean will pass the class. This is an example of a nearest neighbor representation of a ML model.</p>
-<section id="k-nn" class="level2">
-<h2 class="anchored" data-anchor-id="k-nn">k-NN</h2>
-<p>While NN is an effective prediction algorithm, it is highly prone to overfitting. Consider the case presented in the figure X below. We would like to predict if the question mark in the data presented below is a positive or a negative. Since the basic NN algorithm considers onnly the single nearest neighbor. In this case, the algorithm will assign a negative to the question mark, when it should have been a positive, thus committing an unnesessary error. In this case, one solution is to consider multiple adjacent points to the test data.</p>
+## k-NN While NN is an effective prediction algorithm, it is highly prone to overfitting. Consider the case presented in the figure X below. We would like to predict if the question mark in the data presented below is a positive or a negative. Since the basic NN algorithm considers onnly the single nearest neighbor. In this case, the algorithm will assign a negative to the question mark, when it should have been a positive, thus committing an unnesessary error. In this case, one solution is to consider multiple adjacent points to the test data.
 <p style="text-align: center;">
-<img src="screenshot.png" alt="Alt text description">
+<img src="screenshot.png" alt="Alt text description" style="max-width: 320px; width: 100%;">
 </p><figcaption style="font-size: 0.9em; color: #555; margin-top: 8px;">
 <em>Source: Daumé III, H. (2017). A Course in Machine Learning (ciml.info).</em>
 </figcaption>
 <p></p>
-<p>This is the basic tenant of the k-NN model representation. k-NN is just a generalized version of an NN algorithm. In k-NN, given the collection of features of a given x, predict the output from a list of K nearest neihbors. If the ouput is discrete, then we take the majority prediction. If the outcome is continuous, then we take the mean of k nearest neighbors:</p>
-<p><span class="math display">\[
-f(x_{j}) = \frac{1}{K} \sum_{j=1}^{K}{f(x_{i})}
-\]</span></p>
-<p>NOTE: Consider why it might be more advanatgeous to select an odd K above.</p>
+<p>This is the basic tenant of the k-NN model representation. k-NN is just a generalized version of an NN algorithm. In k-NN, given the collection of features of a given x, predict the output from a list of K nearest neihbors. If the ouput is discrete, then we take the majority prediction. If the outcome is continuous, then we take the mean of k nearest neighbors:<span class="math display">\[f(x_{j}) = \frac{1}{K} \sum_{j=1}^{K}{f(x_{i})}\]</span>NOTE: Consider why it might be more advanatgeous to select an odd K above.</p>
 <section id="distance-algorithms" class="level3">
 <h3 class="anchored" data-anchor-id="distance-algorithms">Distance Algorithms</h3>
 <p>The “Nearest” in NN is what allows us to operate geometric functions to figure out “simillar” observations in the training set. Now there are various functions one can use to compute the distance between two points in space. Most uuseful and utilized is the Euvclidean sitance. To compute the Euclidean distance, say between points a and b in space, we run the following:</p>
@@ -387,13 +377,9 @@ f(x_{j}) = \frac{1}{K} \sum_{j=1}^{K}{f(x_{i})}
 <li><strong>Jaccard similarity</strong> compares two sets by the size of their overlap relative to their union — common for binary/categorical feature vectors.</li>
 </ul>
 <p>The code further down tries several of these on the household data and compares cross-validated performance.</p>
-</section>
-</section>
-<section id="decision-boundaries" class="level3">
-<h3 class="anchored" data-anchor-id="decision-boundaries">Decision Boundaries</h3>
-<p>k-NN never writes down an equation for its decision boundary the way a line <span class="math inline">\(y = \beta_0 + \beta_1 x\)</span> does — the boundary just falls out of wherever one class’s neighborhood gives way to another’s. For <span class="math inline">\(k=1\)</span>, this partitions the feature space into a <strong>Voronoi diagram</strong>: a region around every training point containing all the locations closer to it than to any other point. The result can be an arbitrarily wiggly, non-linear boundary — which is exactly what makes k-NN useful for data that isn’t linearly separable, and exactly what makes it prone to the overfitting we saw above. Larger <span class="math inline">\(k\)</span> smooths the boundary by averaging over more neighbors; we’ll see this directly later in this notebook when we plot the decision boundary at a few different values of <span class="math inline">\(k\)</span>.</p>
+### Decision Boundaries k-NN never writes down an equation for its decision boundary the way a line <span class="math inline">\(y = \beta_0 + \beta_1 x\)</span> does — the boundary just falls out of wherever one class’s neighborhood gives way to another’s. For <span class="math inline">\(k=1\)</span>, this partitions the feature space into a <strong>Voronoi diagram</strong>: a region around every training point containing all the locations closer to it than to any other point. The result can be an arbitrarily wiggly, non-linear boundary — which is exactly what makes k-NN useful for data that isn’t linearly separable, and exactly what makes it prone to the overfitting we saw above. Larger <span class="math inline">\(k\)</span> smooths the boundary by averaging over more neighbors; we’ll see this directly later in this notebook when we plot the decision boundary at a few different values of <span class="math inline">\(k\)</span>.
 <p style="text-align: center;">
-<img src="VoronoiDiagram.svg" alt="Alt text description">
+<img src="VoronoiDiagram.svg" alt="Alt text description" style="max-width: 320px; width: 100%;">
 </p><figcaption style="font-size: 0.9em; color: #555; margin-top: 8px;">
 <em>Source: Weisstein, Eric W., <a href="https://mathworld.wolfram.com/VoronoiDiagram.html">“Voronoi Diagram,”</a> MathWorld—A Wolfram Web Resource.</em>.
 </figcaption>
